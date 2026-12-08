@@ -1,0 +1,36 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.pairboard'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.pairboard'
+        minSdk 28
+        targetSdk 34
+        versionCode 5
+        versionName '1.4'
+    }
+    signingConfigs {
+        // Same key as the earlier hand-built APKs, so new builds install over old ones.
+        debug {
+            storeFile file('../debug.keystore')
+            storePassword 'android'
+            keyAlias 'pairboard'
+            keyPassword 'android'
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true   // R8 drops the unused Kotlin runtime that AGP adds
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            signingConfig signingConfigs.debug
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+}

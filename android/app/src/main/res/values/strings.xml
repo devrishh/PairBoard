@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pairboard</string>
+    <string name="access_desc">Lets Pairboard press Back, Home and Recents, swipe, tap, open apps and press Send when you use your laptop keyboard. It only looks at the screen to find a Send button, and stores nothing.</string>
+</resources>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pairboard: type on your Android phone with your laptop keyboard</title>
+<style>
+  :root { --bg:#fbfaf7; --ink:#1d1d1b; --mute:#625f58; --line:#e3e0d8; --accent:#1f6f4a; --card:#fff; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#161614; --ink:#f1efe9; --mute:#a8a49a; --line:#2e2d29; --accent:#5fcf97; --card:#1d1d1a; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 20px 80px; }
+  h1 { font-size: clamp(28px, 6vw, 40px); line-height:1.15; margin:0 0 12px; letter-spacing:-0.02em; }
+  h2 { font-size: 20px; margin: 40px 0 12px; }
+  p { margin: 0 0 12px; }
+  .lead { color: var(--mute); font-size: 18px; }
+  .dl { display:flex; flex-wrap:wrap; gap:12px; margin: 24px 0 8px; }
+  .dl a { display:inline-block; padding: 12px 18px; border-radius: 10px; border:1px solid var(--accent);
+          color: var(--accent); text-decoration:none; font-weight:600; }
+  .dl a.primary { background: var(--accent); color: var(--bg); }
+  .dl a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  ol { padding-left: 0; list-style: none; counter-reset: s; margin:0; }
+  ol li { counter-increment: s; background:var(--card); border:1px solid var(--line); border-radius:12px;
+          padding: 14px 16px 14px 56px; margin-bottom: 10px; position:relative; }
+  ol li::before { content: counter(s); position:absolute; left:16px; top:14px; width:28px; height:28px; border-radius:50%;
+          background: var(--accent); color: var(--bg); display:grid; place-items:center; font-weight:700; font-size:14px; }
+  kbd { font: 14px ui-monospace, Consolas, monospace; background: var(--card); border:1px solid var(--line);
+        border-bottom-width:2px; border-radius:6px; padding: 1px 6px; }
+  code { font: 14px ui-monospace, Consolas, monospace; }
+  details { border-top:1px solid var(--line); padding: 12px 0; }
+  details:last-of-type { border-bottom:1px solid var(--line); }
+  summary { cursor:pointer; font-weight:600; }
+  summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .note { border-left: 3px solid var(--accent); padding: 4px 14px; color: var(--mute); margin: 20px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Use your laptop keyboard on your Android phone.</h1>
+  <p class="lead">Press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F12</kbd> and your laptop's built-in keyboard types into the chat on your phone. Press it again and the keyboard comes back to the laptop.</p>
+
+  <h2>The two files</h2>
+  <ol>
+    <li><strong>Phone app:</strong> <code>C:\Pairboard\dist\pairboard.apk</code>. Copy it to your phone with a USB cable, Google Drive, or by emailing it to yourself.</li>
+    <li><strong>Laptop helper:</strong> <code>C:\Pairboard\dist\pairboard-helper.exe</code>. It is already on this laptop; double-click it to run.</li>
+  </ol>
+  <p style="color:var(--mute);font-size:14px">Both devices must be on the same Wi-Fi, or the laptop on the phone's hotspot.</p>
+
+  <h2>Set up (about 3 minutes, once)</h2>
+  <ol>
+    <li><strong>Install the phone app.</strong> Open the downloaded <code>pairboard.apk</code> on your phone and allow "install unknown apps" when asked.</li>
+    <li><strong>Turn on the keyboard.</strong> Open Pairboard on the phone. Tap <em>Enable the Pairboard keyboard</em> and switch it on, then tap <em>Make it the active keyboard</em> and pick Pairboard. The app now shows an address and a 16-character secret.</li>
+    <li><strong>Start the laptop helper.</strong> Run <code>pairboard-helper.exe</code>. The first time, type the address and the secret from the phone. A coloured dot appears in the tray: grey is disconnected, green is typing on the laptop, orange is typing on the phone.</li>
+    <li><strong>Switch.</strong> Tap a chat box on the phone, then press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F12</kbd> on the laptop. Type. Press it again to switch back.</li>
+  </ol>
+
+  <div class="note">While Pairboard is the phone's active keyboard, the phone's own on-screen keyboard is replaced by a small status bar. Tap <em>Switch keyboard</em> in that bar to get your usual keyboard back.</div>
+
+  <h2>If something goes wrong</h2>
+  <details><summary>The helper says "wrong secret" or "phone not reachable"</summary>
+    <p>Check that the secret matches the one on the phone exactly. Check that both are on the same network: some public, hotel and office Wi-Fi blocks devices from talking to each other. Using the phone's hotspot always works. If the phone's address changed, delete <code>%APPDATA%\Pairboard\config.json</code> and start the helper again.</p></details>
+  <details><summary>Windows or my antivirus warns about the helper</summary>
+    <p>The helper watches the keyboard so it can redirect keys, and that is exactly what a keylogger does, so SmartScreen and antivirus tools may warn or quarantine it. It is not signed with a purchased certificate. It only sends keys to the phone you paired, and it is open about it: you can run it from source (<code>helper\main.py</code>, Python 3) instead of the .exe.</p></details>
+  <details><summary>The laptop keyboard stopped working</summary>
+    <p>If the connection to the phone drops, the helper hands the keyboard back to the laptop by itself. If you ever get stuck, press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F12</kbd> again, or close the helper from the tray.</p></details>
+  <details><summary>Nothing appears on the phone</summary>
+    <p>A text field must be focused on the phone, and Pairboard must be the active keyboard. Password fields may refuse a custom keyboard.</p></details>
+
+  <h2>What it does and does not do</h2>
+  <p>Typing, Backspace, Delete, Enter (sends in chat apps), Tab, arrows, Home, End, and Ctrl+A, C, V, X, Z. Everything between laptop and phone is encrypted with a key made from your secret. It does not work with iPhone, Mac, mouse or clipboard sync, and it does not find the phone by itself if its address changes.</p>
+</main>
+</body>
+</html>

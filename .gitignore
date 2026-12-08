@@ -1,0 +1,18 @@
+# build output and binaries (rebuild with the steps in README)
+build/
+dist/
+android/app/build/
+android/build/
+android/.gradle/
+android/.idea/
+android/local.properties
+*.iml
+# signing key and pairing secrets
+*.keystore
+*secret*.txt
+# python
+__pycache__/
+.pytest_cache/
+*.pyc
+# internal notes
+docs/
